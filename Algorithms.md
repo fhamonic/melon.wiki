@@ -59,7 +59,7 @@ for(auto && [vertex, distance] : dijkstra(graph, length_map, source)) {
 ```cpp
 #include "melon/algorithm/bidirectional_dijkstra.hpp"
 ....
-auto algorithm = bidirectional_dijkstra(graph, length_map, source, target);
+bidirectional_dijkstra algorithm(graph, length_map, source, target);
 auto distance = algorithm.run();
 if(algorithm.path_found()) {
     for(auto && arc : algorithm.path()) {
@@ -75,7 +75,7 @@ if(algorithm.path_found()) {
 ```cpp
 #include "melon/algorithm/edmonds_karp.hpp"
 ....
-auto algorithm = edmonds_karp(graph, capacity_map, source, target);
+edmonds_karp algorithm(graph, capacity_map, source, target);
 algorithm.run();
 auto max_flow = algorithm.flow_value();
 for(auto && arc : algorithm.minimum_cut()) {
@@ -88,7 +88,7 @@ for(auto && arc : algorithm.minimum_cut()) {
 ```cpp
 #include "melon/algorithm/dinitz.hpp"
 ....
-auto algorithm = dinitz(graph, capacity_map, source, target);
+dinitz algorithm(graph, capacity_map, source, target);
 algorithm.run();
 auto max_flow = algorithm.flow_value();
 for(auto && arc : algorithm.minimum_cut()) {
