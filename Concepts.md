@@ -1,4 +1,4 @@
-# Concepts and design choices
+# Graph concepts
 
 ## Graph
 
