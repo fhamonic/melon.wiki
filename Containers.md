@@ -15,7 +15,7 @@ builder.add_arc(5, 2);
 ...
 
 auto [graph] = builder.build();
-// graph is of type static_digraph
+// graph is a static_digraph
 ```
 
 For constructing a static_digraph with data attached to the arcs:
