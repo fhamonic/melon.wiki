@@ -2,9 +2,15 @@
 
 ## Reverse
 
+The `reverse` class template provides a view of a graph where the direction of each arc is reversed. It is designed to work with any input that satisfies the graph concept. This view allows you to easily access the reverse structure of a given graph without modifying the original graph itself.
+
 ## Subgraph
 
+The `subgraph` class template is a view that represents a subgraph of a given graph. This subgraph is defined by filtering vertices and arcs based on the provided filters. It allows selective access and manipulation of the underlying graph elements (vertices and arcs) while adhering to the original graph's structure.
+
 ## Undirect
+
+The `undirect` class template provides a view that treats a directed graph as an undirected graph. This is achieved by exposing the underlying directed graph's arcs (edges) as undirected edges, making it easier to work with algorithms that require undirected graphs without modifying the original graph structure.
 
 ## Reference and owning views
 
