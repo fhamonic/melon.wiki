@@ -31,7 +31,7 @@ for(auto && [u, dist] : dijkstra(views::reverse(graph), length_map, s)) {
 
 `mapping_ref_view`, `mapping_owning_view` and `mapping_all` provide essentially the same mechanism that `graph_ref_view` etc... for mappings.
 
-Additionally, `mapping_ref_view` and `mapping_owning_view` allow to wrap a lambda into a viable mapping, i.e. provide the `operator[]` for calling it :
+Additionally, `mapping_ref_view` and `mapping_owning_view` can wrap lambdas into viable mapping allowing to write :
 
 ```cpp
 for(auto && [u, dist] : dijkstra(graph, [](auto && a) { return 1; }, s)) {
