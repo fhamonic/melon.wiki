@@ -87,11 +87,11 @@ This design choice has many advantages:
 - the actual types of `vertex_map_t<G,T>` and `vertex_arc_t<G,T>` are chosen by the graph implementation and fully customizable points, allowing, for example, to provide custom allocator
 - for some implementations, the graph and its maps can hold mutual references in order to resize adequately upon the creation of new vertices and arcs or to give back the ownership of the allocated memory to the parent graph, when the destructor is called, in order to recycle it.
 
-## Mapping concepts
+# Mapping concepts
 
 This section defines a set of concepts that express constraints on mappings. These mappings are used to associate data with elements of a graph, such as vertices or edges. The concepts ensure that the mappings behave correctly when accessing or modifying the data.
 
-### `mapping`
+## `mapping`
 
 ```cpp
 template <typename _Map, typename _Key>
@@ -100,7 +100,7 @@ concept mapping = requires(_Map m, _Key k) { m[k]; };
 
 The `mapping` concept checks if a given type `_Map` supports element access using a key of type `_Key`. This is the basic requirement for any mapping in the context of a graph library where data is associated with graph elements.
 
-### `mapped_reference_t`
+## `mapped_reference_t`
 
 ```cpp
 template <typename _Map, typename _Key>
@@ -110,7 +110,7 @@ using mapped_reference_t = decltype(std::declval<_Map>()[std::declval<_Key>()]);
 
 The `mapped_reference_t` alias determines the type of reference returned when accessing an element in a mapping of type `_Map` using a key of type `_Key`.
 
-### `mapped_const_reference_t`
+## `mapped_const_reference_t`
 
 ```cpp
 template <typename _Map, typename _Key>
@@ -121,7 +121,7 @@ using mapped_const_reference_t =
 
 The `mapped_const_reference_t` alias provides the type of reference returned when accessing a const-qualified mapping of type `_Map` using a key of type `_Key`.
 
-### `mapped_value_t`
+## `mapped_value_t`
 
 ```cpp
 template <typename _Map, typename _Key>
@@ -131,7 +131,7 @@ using mapped_value_t = std::decay_t<mapped_const_reference_t<_Map, _Key>>;
 
 The `mapped_value_t` alias represents the value type of the data stored in the mapping. It decays the type of the const reference obtained from the mapping, giving the underlying value type.
 
-### `input_mapping`
+## `input_mapping`
 
 ```cpp
 template <typename _Map, typename _Key>
@@ -141,7 +141,7 @@ concept input_mapping =
 
 The `input_mapping` concept extends the `mapping` concept by ensuring that the mapped value type is not `void`. This is useful for scenarios where you want to read data associated with graph elements.
 
-### `output_mapping`
+## `output_mapping`
 
 ```cpp
 template <typename _Map, typename _Key>
@@ -157,7 +157,7 @@ concept output_mapping =
 
 The `output_mapping` concept builds on `input_mapping` and checks if the mapping supports assignment of values to keys. This is crucial for scenarios where you need to modify the data associated with graph elements.
 
-### `contiguous_mapping`
+## `contiguous_mapping`
 
 ```cpp
 template <typename _Map, typename _Key>
@@ -171,11 +171,11 @@ concept contiguous_mapping =
 
 The `contiguous_mapping` concept extends `input_mapping` by requiring that the key type is an integral type and that the mapping provides access to its underlying data as a contiguous block of memory. This is particularly useful for performance-critical scenarios, such as working with arrays or other data structures that require contiguous storage.
 
-### `...mapping_of`
+## `...mapping_of`
 
 The `..._of` concepts are refinements of the base mapping concepts (`input_mapping`, `output_mapping`, and `contiguous_mapping`). They ensure that the mapped value type is exactly the specified type `_Value`. These refinements are useful for ensuring type consistency when attaching or manipulating data of a specific type associated with graph elements.
 
-#### `input_mapping_of`
+### `input_mapping_of`
 
 ```cpp
 template <typename _Map, typename _Key, typename _Value>
