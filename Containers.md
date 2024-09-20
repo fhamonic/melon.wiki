@@ -67,4 +67,42 @@ auto cb = create_arc(graph, c, b);
 ...
 ```
 
+# Data structures
 
+## D-ary heap
+
+```cpp
+template <typename Q>
+concept priority_queue = std::semiregular<Q> &&
+    requires(Q q, typename Q::value_type v) {
+    q.push(v);
+    { q.top() } -> std::same_as<typename Q::value_type>;
+    q.pop();
+    { q.size() } -> std::same_as<typename Q::size_type>;
+    { q.empty() } -> std::convertible_to<bool>;
+    q.clear();
+};
+
+template <typename Q>
+concept updatable_priority_queue = priority_queue<Q> &&
+    requires(Q q, typename Q::id_type i, typename Q::priority_type p) {
+    { q.contains(i) } -> std::convertible_to<bool>;
+    { q.priority(i) } -> std::same_as<typename Q::priority_type>;
+    q.promote(i, p);
+    q.demote(i, p);
+};
+```
+
+`d_ary_heap<D, _Entry, _PriorityComparator, _EntryPriorityMap>`
+ - `D`: The degree of the heap, i.e., the number of children per node.
+ - `_Entry`: The type of elements stored in the heap.
+ - `_PriorityComparator`: A comparison function type (default: `std::greater<_Entry>`)
+ - `_EntryPriorityMap`: A mapping associating an entry to its priority (default: `views::identity_map`)
+
+`updatable_d_ary_heap<D, _Entry, _PriorityComparator, _IndicesMap, _EntryPriorityMap, _EntryIdMap>`
+ - `D`: The degree of the heap, i.e., the number of children per node.
+ - `_Entry`: The type of elements stored in the heap.
+ - `_PriorityComparator`: A comparison function type (default: `std::greater<_Entry>`)
+ - `_IndicesMap` : A mapping associating each entry’s unique identifier to its index in the heap (default: `std::unordered_map<_Entry, std::size_t>`)
+ - `_EntryPriorityMap`: A mapping associating each entry to its priority (default: `views::identity_map`)
+ - `_EntryIdMap` : A mapping associating each entry to an unique identifier (default: `views::identity_map`)
