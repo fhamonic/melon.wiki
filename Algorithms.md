@@ -95,3 +95,16 @@ for(auto && arc : algorithm.minimum_cut()) {
     ...:
 }
 ```
+
+# Geometry algorithms
+
+## Bentley-Ottmann
+
+```cpp
+#include "melon/algorithm/bentley_ottmann.hpp"
+....
+for(auto && [p, intersecting_segments_ids] :
+    bentley_ottmann(segments_ids, segments_map)) {
+    ...
+}
+```
