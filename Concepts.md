@@ -169,7 +169,7 @@ concept contiguous_mapping =
     };
 ```
 
-The `contiguous_mapping` concept extends `input_mapping` by requiring that the key type is an integral type and that the mapping provides access to its underlying data as a contiguous block of memory. This is particularly useful for performance-critical scenarios, such as working with arrays or other data structures that require contiguous storage.
+The `contiguous_mapping` concept extends `input_mapping` by requiring that the key type is an integral type and that the mapping provides access to its underlying data as a contiguous block of memory. This is particularly useful for some algorithms that highly benefit from data prefetching. 
 
 ## `...mapping_of`
 
