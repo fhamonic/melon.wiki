@@ -98,7 +98,7 @@ template <typename _Map, typename _Key>
 concept mapping = requires(_Map m, _Key k) { m[k]; };
 ```
 
-The `mapping` concept checks if a given type `_Map` supports element access using a key of type `_Key`. This is the basic requirement for any mapping in the context of a graph library where data is associated with graph elements.
+The `mapping` concept checks if a given type `_Map` supports element access using a key of type `_Key`. This is the basic requirement for any mapping, like the `range` concept that only requires the functions `begin` and `end` but does not check for additional constraints on the types returned.
 
 ## `mapped_reference_t`
 
@@ -139,7 +139,7 @@ concept input_mapping =
     mapping<_Map, _Key> && !std::same_as<mapped_value_t<_Map, _Key>, void>;
 ```
 
-The `input_mapping` concept extends the `mapping` concept by ensuring that the mapped value type is not `void`. This is useful for scenarios where you want to read data associated with graph elements.
+The `input_mapping` concept extends the `mapping` concept by ensuring that the mapped value type is not `void`, i.e., there is actually data associated to keys of type `_Key`.
 
 ## `output_mapping`
 
@@ -155,7 +155,7 @@ concept output_mapping =
     };
 ```
 
-The `output_mapping` concept builds on `input_mapping` and checks if the mapping supports assignment of values to keys. This is crucial for scenarios where you need to modify the data associated with graph elements.
+The `output_mapping` concept builds on `input_mapping` and checks if the mapping supports assignment of values to keys. A mapping not satisfy this concept is considered 'read-only'. This concept is typically designed to allow matching custom types defining `operator[](_Key)` but also STL containers like `std::map`, `std::vector` and even `std::vector<bool>`.
 
 ## `contiguous_mapping`
 
@@ -169,7 +169,7 @@ concept contiguous_mapping =
     };
 ```
 
-The `contiguous_mapping` concept extends `input_mapping` by requiring that the key type is an integral type and that the mapping provides access to its underlying data as a contiguous block of memory. This is particularly useful for some algorithms that highly benefit from data prefetching. 
+The `contiguous_mapping` concept extends `input_mapping` by requiring that the key type is integral and that the mapping provides access to its underlying data as a contiguous block of memory. This is particularly useful for some algorithms that highly benefit from explicit data prefetching.
 
 ## `...mapping_of`
 
